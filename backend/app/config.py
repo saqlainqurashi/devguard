@@ -1,0 +1,13 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class settings(BaseSettings):
+    APP_NAME: str = "devguard"
+    APP_VERSION: str = "1.0.0"
+    DEBUG: bool = True
+
+    API_KEY: str = "your_api_key_here"
+
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+settings = settings()
