@@ -6,8 +6,8 @@ class settings(BaseSettings):
     APP_VERSION: str = "1.0.0"
     DEBUG: bool = True
 
-    API_KEY: str = "your_api_key_here"
-
+    OPENAI_API_KEY: str = "your_api_key_here"
+    OPENAI_MODEL: str = "gpt-6-luna"
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
 settings = settings()

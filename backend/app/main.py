@@ -1,12 +1,14 @@
 from fastapi import FastAPI
 from app.config import settings
-
+from app.api.llm import router as llm_router
 
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
     debug=settings.DEBUG
 )
+
+app.include_router(llm_router)
 
 
 @app.get("/")
